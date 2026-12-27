@@ -10,8 +10,8 @@
 <meta property="og:description" content="Play five pieces and explore Baltazar, an interactive musical sculpture.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ed411d'/%3E%3C/svg%3E">
 <link rel="preload" href="./safiro.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./card.css">
-<script type="module" src="./card.js"></script>
+<link rel="stylesheet" href="./card.css?v=742a3ecdb672">
+<script type="module" src="./card.js?v=0eb61e7333e3"></script>
 </head>
 <body>
 <main id="card">
@@ -36,17 +36,17 @@
     </div>
   </div>
   <nav id="bar" aria-label="Baltazar">
-    <button id="track" aria-controls="songs" aria-expanded="false">Concrete</button>
     <button id="view" aria-controls="views" aria-expanded="false" data-sl="Pogled" disabled>View</button>
+    <button id="track" aria-controls="songs" aria-expanded="false" data-sl="Zvok">Sound</button>
     <button id="play" aria-label="Play Concrete Logic Board"></button>
     <button id="look" aria-controls="looks" aria-expanded="false" data-sl="Barve" disabled>Colour</button>
     <button id="help" aria-controls="guide" aria-expanded="false" data-sl="Pomoč">Help</button>
     <div class="panel" id="songs" hidden>
-      <button data-song="concrete" data-name="Concrete">Concrete Logic Board</button>
-      <button data-song="colony" data-name="Glass">Glass Colony</button>
-      <button data-song="canopy" data-name="Canopy">Canopy</button>
-      <button data-song="euro" data-name="Glitch">Glitch 4/4</button>
-      <button data-song="marimba" data-name="Marimba">Marimba</button>
+      <button data-song="concrete">Concrete Logic Board</button>
+      <button data-song="colony">Glass Colony</button>
+      <button data-song="canopy">Canopy</button>
+      <button data-song="euro">Glitch 4/4</button>
+      <button data-song="marimba">Marimba</button>
     </div>
     <div class="panel" id="views" hidden>
         <button data-view="card" data-sl="Smreka">Tree</button>

@@ -14,7 +14,7 @@ svg{display:block;width:100%;overflow:hidden;fill:currentColor;font:400 1000px S
 button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0;touch-action:manipulation;min-height:44px}
 button:disabled{opacity:.55;cursor:default}
 button:focus-visible,a:focus-visible{outline:2px solid #a0c8ca;outline-offset:-4px}
-#bar{position:absolute;bottom:max(var(--edge),3.2vh);left:50%;transform:translateX(-50%);width:min(100% - 24px,544px);display:grid;grid-template-columns:1.35fr 1fr 48px 1.25fr 1.1fr;background:#000;color:white}
+#bar{position:absolute;bottom:max(var(--edge),3.2vh);left:50%;transform:translateX(-50%);width:min(100% - 24px,544px);display:grid;grid-template-columns:1.175fr 1.175fr 48px 1.25fr 1.1fr;background:#000;color:white}
 #bar>button,#actions>*{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;text-transform:uppercase;font-size:13px;letter-spacing:.1em;transition:color 150ms var(--ease)}
 #bar>[aria-controls]:not(#help):after{content:'';width:5px;height:5px;border:solid currentColor;border-width:1px 1px 0 0;transform:translateY(1px) rotate(-45deg)}
 #bar>[aria-expanded=true]:not(#help):after{transform:translateY(-1px) rotate(135deg)}
@@ -27,8 +27,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #a0c8ca;outline-offset:-4
 .panel,#status{position:absolute;bottom:calc(100% + 2px);background:#000;color:white;overflow:auto;overscroll-behavior:contain;max-height:calc(100vh - var(--edge) - 96px);max-height:calc(100dvh - var(--edge) - 96px);padding:8px 0}
 .panel{width:min(256px,100%);animation:open 150ms var(--ease)}
 @keyframes open{from{transform:translateY(6px)}}
-#songs{left:0}
-#views{left:min(24%,100% - 256px);width:min(208px,100%)}
+#songs{left:clamp(0px,calc(25% - 10px),100% - 256px)}
+#views{left:0;width:min(208px,100%)}
 #looks,#guide{right:0}
 .panel>button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:0 20px}
 .panel>[aria-current=true]:after{content:'';width:8px;height:8px;background:currentColor}
@@ -44,7 +44,7 @@ p{margin-top:16px}
   #bar #play:hover{color:white}
 }
 @media(max-width:520px){
-  #bar{width:calc(100% - 16px);grid-template-columns:1.45fr 1fr 44px 1.16fr .88fr}
+  #bar{width:calc(100% - 16px);grid-template-columns:1.02fr 1.02fr 44px 1.16fr .88fr}
   #bar>button{font-size:clamp(10px,2.85vw,13px);letter-spacing:.045em;min-height:44px;gap:5px}
   #guide{padding:16px 16px 0}
   #actions>*{letter-spacing:.04em}
@@ -74,7 +74,7 @@ p{margin-top:16px}
 #startTour{position:absolute;left:50%;top:min(calc(47% + min(15.8vw,29.8vh) + 2.5vh),calc(100% - var(--edge) - 128px));transform:translateX(-50%);background:black;color:white;font-size:clamp(29px,4.2vw,6.2vh);line-height:1;letter-spacing:-.025em;padding:.1em .45em .2em;animation:invite 2.4s ease-in-out 3}
 @keyframes invite{50%{color:var(--signal)}}
 #startTour:hover,#startTour:focus-visible{background:var(--signal);color:black;animation:none}
-#bar{width:min(100% - 24px,486px);grid-template-columns:1.35fr 1fr 38px 1.25fr 1.1fr}
+#bar{width:min(100% - 24px,486px);grid-template-columns:1.175fr 1.175fr 38px 1.25fr 1.1fr}
 #bar>button{min-height:38px;font-size:11px;letter-spacing:.085em}
 #play:before{width:12px;height:13px}
 #play[data-state]:before{width:11px;height:11px}
@@ -91,7 +91,7 @@ p{margin-top:16px}
 #bar[inert] .panel{animation:none;max-height:47vh;scrollbar-width:none}
 #bar[inert] .panel button{min-height:36px}
 @media(max-width:520px),(pointer:coarse){
- #bar{width:min(100% - 16px,486px);grid-template-columns:1.45fr 1fr 44px 1.16fr .88fr}
+ #bar{width:min(100% - 16px,486px);grid-template-columns:1.02fr 1.02fr 44px 1.16fr .88fr}
  #bar>button{min-height:44px;font-size:clamp(9px,2.65vw,11px);letter-spacing:.045em}
  #intro #hint{top:max(90px,13%);font-size:min(7vw,5.3vh)}
 }
