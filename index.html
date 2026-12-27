@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027 · Baltazar by Studio Balant</title>
+<meta name="description" content="A musical New Year’s card from Studio Balant. Play five pieces and explore Baltazar, a moving sculpture in 3D.">
+<meta name="theme-color" content="#e4e5e3">
+<meta property="og:title" content="Happy New Year 2027 · Studio Balant">
+<meta property="og:description" content="Play five pieces and explore Baltazar, an interactive musical sculpture.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ed411d'/%3E%3C/svg%3E">
+<link rel="preload" href="./safiro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./card.css">
+<script type="module" src="./card.js"></script>
+</head>
+<body>
+<main id="card">
+  <canvas aria-label="Baltazar" tabindex="0"></canvas>
+  <img id="poster" src="./tree.webp" alt="Baltazar’s green mechanical spruce with a red star" width="1450" height="1450" fetchpriority="high">
+  <h1 id="year" aria-label="2026 → 2027">
+    <svg viewBox="40 0 2333 760" aria-hidden="true">
+      <text x="0 599 1211" y="730">202</text>
+      <g id="roll"><text x="1810" y="730">6</text><text x="1810" y="1490">7</text></g>
+    </svg>
+  </h1>
+  <a id="work" target="_top" href="https://www.balant.eu/work" aria-label="Studio Balant · Work">Work <span aria-hidden="true">↗</span></a>
+  <button id="startTour" hidden>Intro</button>
+  <div id="intro" hidden>
+    <button id="spot" aria-describedby="hint"><span id="number"></span>
+      <svg viewBox="0 0 32 40" aria-hidden="true"><path d="M3 3L28 23H16L22 35L16 38L10 25L3 32Z"/></svg>
+    </button>
+    <p id="hint" aria-live="polite"></p>
+    <div id="steps">
+      <button id="skip" data-sl="Preskoči">Skip</button>
+      <button id="next" data-sl="Naprej">Next</button>
+    </div>
+  </div>
+  <nav id="bar" aria-label="Baltazar">
+    <button id="track" aria-controls="songs" aria-expanded="false">Concrete</button>
+    <button id="view" aria-controls="views" aria-expanded="false" data-sl="Pogled" disabled>View</button>
+    <button id="play" aria-label="Play Concrete Logic Board"></button>
+    <button id="look" aria-controls="looks" aria-expanded="false" data-sl="Barve" disabled>Colour</button>
+    <button id="help" aria-controls="guide" aria-expanded="false" data-sl="Pomoč">Help</button>
+    <div class="panel" id="songs" hidden>
+      <button data-song="concrete" data-name="Concrete">Concrete Logic Board</button>
+      <button data-song="colony" data-name="Glass">Glass Colony</button>
+      <button data-song="canopy" data-name="Canopy">Canopy</button>
+      <button data-song="euro" data-name="Glitch">Glitch 4/4</button>
+      <button data-song="marimba" data-name="Marimba">Marimba</button>
+    </div>
+    <div class="panel" id="views" hidden>
+        <button data-view="card" data-sl="Smreka">Tree</button>
+        <button data-view="full" data-sl="Celota">Overview</button>
+        <button data-view="star" data-sl="Zvezda">Star</button>
+        <button data-view="core" data-sl="Jedro">Core</button>
+        <button data-view="crown" data-sl="Vrh">Crown</button>
+        <button data-view="disp" data-sl="Dispečer">Dispatcher</button>
+        <button data-view="warehouse" data-sl="Razstavljalnica">Warehouse</button>
+        <button data-view="factory" data-sl="Tovarna">Factory</button>
+        <button data-view="remiza" data-sl="Remiza">Roundhouse</button>
+        <button data-view="recycling" data-sl="Reciklaža">Recycling</button>
+        <button data-view="truck">Orbi 08</button>
+        <button data-view="truck2">Nilo 06</button>
+        <button data-view="truck3">Zazi 04</button>
+        <button data-view="kumi">Kumi 30</button>
+        <button data-view="follow" data-sl="Sledi igralcu">Follow player</button>
+    </div>
+    <div class="panel" id="looks" hidden>
+        <button data-look="color" data-sl="V barvah">Full Color</button>
+        <button data-look="stage" data-sl="Vsi elementi">All Elements</button>
+        <button data-look="focus" data-sl="Le dejavni">Active Only</button>
+    </div>
+    <section class="panel" id="guide" hidden>
+      <h2 data-sl="Kako raziskovati">How to explore</h2>
+      <p data-sl="Klikni na oštevilčeni element. Njegov ritem spremeni glasbo, kamera pa mu sledi.">Tap a numbered player to bring its rhythm into the music and follow it.</p>
+      <button id="demo" data-sl="Ponovi uvod" disabled>Replay intro</button>
+      <p data-sl="Dotakni se ventila in mu spremeni obliko. Strojčki se ob prehodu skozenj preobrazijo.">Tap a valve to change its shape. Players transform as they pass through.</p>
+      <p data-sl="Povleci za zasuk. Za premik kadra med vlečenjem drži Shift.">Drag to rotate. Hold Shift while dragging to pan.</p>
+      <p data-sl="Za povečavo uporabi kolesce ali dva prsta. Za vrnitev na smreko izberi Pogled in nato Smreka.">Scroll or pinch to zoom. Choose Tree under View to return.</p>
+      <div id="actions"><button id="motion" disabled>Pause animation</button><button id="lang">SL</button></div>
+    </section>
+  </nav>
+  <noscript>Enable JavaScript for music and 3D.</noscript>
+  <div id="status" role="status"></div>
+</main>
+</body>
+</html>
