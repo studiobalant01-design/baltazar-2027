@@ -189,3 +189,37 @@ p{margin-top:16px}
 
 #demoLabel{display:inline-block;background:var(--mint);color:#101010;line-height:1.15;padding:.08em .3em .16em;margin-right:.55em}
 #demoLabel.playing{color:#c9180d}
+
+/* View opens a diagram on larger screens, or the compact list on phones. */
+#chart{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:12px 0 calc(64px + 3.2vh);background:rgb(24 29 28/.16);pointer-events:auto}
+#chart .paper{background:#fffefa;color:#111;position:relative;width:min(max(57vw,730px),103vh,970px,94vw);box-shadow:0 12px 50px #20242c20;animation:open .24s var(--ease)}
+#chart svg{width:100%;font:400 19px Safiro,Arial,sans-serif;letter-spacing:-.4px}
+#chart .dest{cursor:pointer;outline:none}
+#chart .dest:hover text,#chart .dest:focus-visible text,#chart .dest[aria-current=true] text{fill:#df3210}
+#chart .dest:hover .dot,#chart .dest:focus-visible .dot{fill:#ffb287}
+#chart .hit{fill:transparent}
+#chart .rail{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+#chart .dot{fill:white;stroke:#131313;stroke-width:3}
+#chart .here{display:none}
+#chart [aria-current=true] .here{display:block}
+#chart .title{font-size:35px;letter-spacing:-1.6px}
+#chart .action{font-size:16px;letter-spacing:-.25px}
+#chart .exit{position:absolute;top:8px;right:9px;width:44px;height:44px}
+#chart .exit:before,#chart .exit:after{content:'';position:absolute;left:11px;top:21px;width:23px;background:currentColor;height:2px;transform:rotate(45deg)}
+#chart .exit:after{transform:rotate(-45deg)}
+#chart .exit:hover{color:#ef4d06}
+#card:has(#chart:not([hidden])) #bar{z-index:6}
+
+#chart .animal{fill:#101010;stroke:none}
+#chart .dest:focus-visible .animal,#chart .dest:hover .animal{fill:var(--signal)}
+#chart .name{paint-order:stroke;stroke:#fffefa;stroke-width:3px}
+#chart .num{font-size:.77em;letter-spacing:0}
+#chart .dest:focus-visible text{text-decoration:underline}
+#chart .paper{max-height:calc(100dvh - 94px);overflow-y:auto;overscroll-behavior:contain}
+.touring #chart{width:var(--stage);pointer-events:none;z-index:1}
+.touring #chart .paper{width:min(95%,103vh,970px)}
+.touring #chart .exit{display:none}
+@media(max-width:850px) and (orientation:portrait){
+ .touring #chart{bottom:calc(var(--notes) + var(--dock));padding:88px 0 8px}
+ .touring #chart .paper{width:min(95%,calc((100dvh - var(--notes) - var(--dock) - 96px)*900/548))}
+}
