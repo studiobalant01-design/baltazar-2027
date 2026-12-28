@@ -28,7 +28,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #a0c8ca;outline-offset:-4
 .panel{width:min(256px,100%);animation:open 150ms var(--ease)}
 @keyframes open{from{transform:translateY(6px)}}
 #songs{left:clamp(0px,calc(25% - 10px),100% - 256px)}
-#views{left:0;width:min(208px,100%)}
+#views{left:0;width:min(208px,100%);max-height:calc(16px + round(down,100dvh - var(--edge) - 112px,44px))}
 #looks,#guide{right:0}
 .panel>button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:0 20px}
 .panel>[aria-current=true]:after{content:'';width:8px;height:8px;background:currentColor}
@@ -80,8 +80,7 @@ p{margin-top:16px}
 @media(prefers-reduced-motion:reduce){#startTour{animation:none}}
 /* The live canvas, simulated menu choices and notes have separate areas. */
 #guide #demo{padding:0;font-size:28px;letter-spacing:-.03em}
-#demo:after,#next:after{content:'↗';font-family:Arial,sans-serif;margin-left:.35em}
-#next:after{content:'→'}
+#demo:after{content:'↗';font-family:Arial,sans-serif;margin-left:.35em}
 #card.touring{--notes:clamp(340px,36vw,640px);--dock:max(80px,calc(var(--edge) + 60px));--stage:calc(100% - var(--notes))}
 .touring canvas{width:var(--stage);height:calc(100% - var(--dock));pointer-events:none}
 .touring #bar{left:calc(var(--stage) / 2);width:min(486px,var(--stage) - 24px);z-index:2}
@@ -91,7 +90,7 @@ p{margin-top:16px}
 .touring #bar>[aria-expanded=true]{color:white}
 .touring #bar>[aria-expanded=true]:before{content:'';position:absolute;bottom:0;width:32px;height:2px;background:white}
 /* Smaller Quick tour type, with minimum sizes for compact screens. */
-#intro{position:absolute;top:0;bottom:0;right:0;width:var(--notes);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(10px,2.4vh,30px);padding:clamp(20px,2.45vw,52px);padding-bottom:max(24px,env(safe-area-inset-bottom));background:rgb(0 0 0/.88);color:white;--type:clamp(20px,2vw,37px)}
+#intro{position:absolute;top:0;bottom:0;right:0;width:var(--notes);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(10px,2.4vh,30px);padding:clamp(20px,2.45vw,52px);padding-bottom:max(24px,env(safe-area-inset-bottom));background:rgb(0 0 0/.88);color:white}
 @media(min-width:851px) and (min-height:451px),(min-width:651px) and (orientation:landscape) and (min-height:451px){
  #card #intro{padding-left:clamp(36px,4.2vw,86px)}
 }
@@ -105,11 +104,22 @@ p{margin-top:16px}
 #tourTools{border-bottom:1px solid #ffffff50;font-size:clamp(13px,1vw,18px);padding-bottom:8px}
 #tourSound:before{display:inline-block;content:'';margin-right:.5em;width:.65em;height:.65em;background:var(--signal);clip-path:polygon(0 0,100% 50%,0 100%)}
 #tourSound[data-on]:before{clip-path:none}
-#steps{font-size:var(--type);line-height:1;gap:8px}
-#steps button{letter-spacing:-.03em;padding:.1em 0 .2em;white-space:nowrap}
-#steps #next{background:white;color:black;padding:.32em .8em .43em}
-#steps #next:hover,#steps #next:focus-visible{background:var(--signal)}
-#skip:hover,#tourTools button:hover{color:#ff824c}
+/* COD/3.1 Field · label-tight, 40px outline inside a 44px target. */
+#steps{font-size:12px;line-height:1;gap:8px}
+#steps button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+#steps #next{position:relative;isolation:isolate;gap:16px;padding:0 30px}
+#next:before{content:'';position:absolute;inset:2px 0;z-index:-1;border:1px solid white}
+#next:after{content:'';width:20px;height:12px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M0 6h19M13.5.5 19 6l-5.5 5.5' fill='none' stroke='black'/%3E%3C/svg%3E") center/contain no-repeat}
+#steps button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+#steps button:active{transform:translateY(1px)}
+@media(hover:hover){
+ #next:hover{color:black}
+ #next:hover:before{background:white}
+ #skip:hover{text-decoration:underline;text-underline-offset:4px}
+}
+#tourTools button:hover{color:#ff824c}
+@media(max-width:850px),(max-height:450px){#steps{font-size:11px}}
+@media(max-width:650px) and (orientation:landscape),(max-width:359px){#steps #next{gap:8px;padding:0 16px}}
 #spot{position:fixed;top:0;left:0;z-index:4;width:32px;height:40px;pointer-events:none;will-change:transform}
 #spot svg{stroke:black;stroke-width:1.8;filter:drop-shadow(0 1px 2px #0005)}
 #spot.hit:before{content:'';position:absolute;top:-21px;left:-21px;width:40px;height:40px;border:2px solid white;box-shadow:0 0 0 1px #0006;border-radius:50%;animation:clickWave .5s ease-out both}
@@ -117,7 +127,7 @@ p{margin-top:16px}
 @keyframes press{50%{transform:scale(.7)}}
 @keyframes clickWave{from{transform:scale(.4)}to{transform:scale(1.55);opacity:0}}
 @media(max-height:650px){
- #intro{gap:8px;padding:14px 22px;--type:19px}
+ #intro{gap:8px;padding:14px 22px}
  #tourTop{height:40px;font-size:11px}
  #tourCopy{padding-top:10px}
  #tourTitle{font-size:29px}
@@ -126,7 +136,7 @@ p{margin-top:16px}
  #tourTools{padding:0}
 }
 @media(max-height:450px){
- #intro{padding:8px 16px;gap:4px;--type:21px}
+ #intro{padding:8px 16px;gap:4px}
  #tourTitle{font-size:29px}
  #tourCopy{padding-top:2px}
  #hint,#example{font-size:16px;margin-top:8px}
@@ -138,7 +148,7 @@ p{margin-top:16px}
  .touring canvas{width:100%;height:calc(100% - var(--notes) - var(--dock))}
  .touring #bar{bottom:var(--edge);width:min(486px,100% - 16px)}
  .touring #bar .panel{bottom:calc(var(--notes) + 56px);max-height:calc(100vh - var(--notes) - var(--dock) - 24px)}
- #intro{width:100%;top:auto;bottom:var(--dock);height:var(--notes);padding:clamp(12px,2vh,24px) 5vw;gap:6px;--type:clamp(21px,5.6vw,30px)}
+ #intro{width:100%;top:auto;bottom:var(--dock);height:var(--notes);padding:clamp(12px,2vh,24px) 5vw;gap:6px}
  #tourTop{height:auto;justify-content:space-between;font-size:11px}
  #tourCopy{padding-top:4px}
  #tourTitle{font-size:clamp(25px,3.8vh,38px)}
@@ -185,7 +195,7 @@ p{margin-top:16px}
  #hint,#colourTip,#example{margin-top:5px;font-size:14px;line-height:1.13}
 }
 
-@media(max-height:450px){#tourTools{font-size:16px}#steps #next{padding:.16em .4em .24em}}
+@media(max-height:450px){#tourTools{font-size:16px}}
 
 #demoLabel{display:inline-block;background:var(--mint);color:#101010;line-height:1.15;padding:.08em .3em .16em;margin-right:.55em}
 #demoLabel.playing{color:#c9180d}
@@ -219,6 +229,16 @@ p{margin-top:16px}
 .touring #chart{width:var(--stage);pointer-events:none;z-index:1}
 .touring #chart .paper{width:min(95%,103vh,970px)}
 .touring #chart .exit{display:none}
+#bar #look{white-space:nowrap;letter-spacing:.045em}
+#bar{grid-template-columns:1fr 1fr 38px 1.28fr .72fr}
+@media(max-width:540px){
+ #bar{grid-template-columns:1fr 1fr 44px 1.28fr .72fr}
+ #bar #look{letter-spacing:.02em;gap:4px;font-size:clamp(9px,2.4vw,11px)}
+}
+@media(max-width:810px) and (orientation:landscape){
+ .touring #bar{grid-template-columns:1fr 1fr 38px 1.35fr .65fr}
+ .touring #bar #look{font-size:9px;white-space:normal}
+}
 @media(max-width:850px) and (orientation:portrait){
  .touring #chart{bottom:calc(var(--notes) + var(--dock));padding:88px 0 8px}
  .touring #chart .paper{width:min(95%,calc((100dvh - var(--notes) - var(--dock) - 96px)*900/548))}

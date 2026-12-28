@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy New Year 2027 · Baltazar by Studio Balant</title>
-<meta name="description" content="A musical New Year’s card from Studio Balant. Play five pieces and explore Baltazar, a moving sculpture in 3D.">
+<title>Happy New Year 2027 · Astral by Studio Balant</title>
+<meta name="description" content="A musical New Year’s card from Studio Balant. Play five pieces and explore Astral, a moving sculpture in 3D.">
 <meta name="theme-color" content="#e4e5e3">
 <meta property="og:title" content="Happy New Year 2027 · Studio Balant">
-<meta property="og:description" content="Play five pieces and explore Baltazar, an interactive musical sculpture.">
+<meta property="og:description" content="Play five pieces and explore Astral, an interactive musical sculpture.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ed411d'/%3E%3C/svg%3E">
 <link rel="preload" href="./safiro.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./card.css?v=a248f6f6beb4">
-<script type="module" src="./card.js?v=da2d6e7b8315"></script>
+<link rel="stylesheet" href="./card.css?v=5d3700c1ac5a">
+<script type="module" src="./card.js?v=88784de04286"></script>
 </head>
 <body>
 <main id="card">
-  <canvas aria-label="Baltazar" tabindex="0"></canvas>
-  <img id="poster" src="./tree.webp" alt="Baltazar’s green mechanical spruce with a red star" width="1450" height="1450" fetchpriority="high">
+  <canvas aria-label="Astral" tabindex="0"></canvas>
+  <img id="poster" src="./tree.webp" alt="Astral’s green mechanical spruce with a red star" width="1450" height="1450" fetchpriority="high">
   <h1 id="year" aria-label="2026 → 2027">
     <svg viewBox="40 0 2333 760" aria-hidden="true">
       <text x="0 599 1211" y="730">202</text>
@@ -33,7 +33,7 @@
     <div id="tourCopy" aria-live="polite" aria-atomic="true">
       <h2 id="tourTitle"></h2>
       <p id="hint"></p>
-      <p id="colourTip" hidden data-sl="Barve → Le dejavni obarva strojčke, ki igrajo. Za prikaz vseh izberi Vsi elementi.">Colour → Active Only highlights the players you hear. All Elements includes silent players too.</p>
+      <p id="colourTip" hidden data-sl="Le dejavni obarva izbrane strojčke. Za prikaz vseh izberi Vsi elementi.">Active Only highlights your selection. All Elements shows every player.</p>
       <p id="example"><span id="demoLabel" hidden></span><span id="demoText"></span></p>
     </div>
     <div id="tourTools">
@@ -51,11 +51,11 @@
       <button class="exit" aria-label="Close map"></button>
     </div>
   </section>
-  <nav id="bar" aria-label="Baltazar">
+  <nav id="bar" aria-label="Astral">
     <button id="view" aria-controls="views" aria-expanded="false" data-sl="Pogled" disabled>View</button>
-    <button id="track" aria-controls="songs" aria-expanded="false" data-sl="Zvok">Sound</button>
+    <button id="track" aria-controls="songs" aria-expanded="false" data-sl="Glasba">Music</button>
     <button id="play" aria-label="Play Concrete Logic Board"></button>
-    <button id="look" aria-controls="looks" aria-expanded="false" data-sl="Barve" disabled>Colour</button>
+    <button id="look" aria-controls="looks" aria-expanded="false" disabled>Full Color</button>
     <button id="help" aria-controls="guide" aria-expanded="false" data-sl="Pomoč">Help</button>
     <div class="panel" id="songs" hidden>
       <button data-song="concrete">Concrete Logic Board</button>
@@ -76,6 +76,7 @@
         <button data-view="warehouse" data-sl="Razstavljalnica">Warehouse</button>
         <button data-view="factory" data-sl="Tovarna">Factory</button>
         <button data-view="remiza" data-sl="Remiza">Roundhouse</button>
+        <button data-view="foghorn" data-sl="Sirena">Foghorn</button>
         <button data-view="recycling" data-sl="Reciklaža">Recycling</button>
         <button data-view="truck">Orbi 08</button>
         <button data-view="truck2">Nilo 06</button>
@@ -93,7 +94,7 @@
     </div>
     <section class="panel" id="guide" hidden>
       <button id="demo" data-sl="Kratek ogled" disabled>Quick tour</button>
-      <p data-sl="Klikni na oštevilčeni element. Njegov ritem spremeni glasbo, kamera pa mu sledi.">Tap a numbered player to bring its rhythm into the music and follow it.</p>
+      <p data-sl="Klikni na oštevilčeni strojček, da ga izbereš in mu slediš. S predvajanjem zaslišiš svojo izbiro.">Tap a numbered player to select it and follow it. Press Play to hear your selection.</p>
       <p data-sl="Dotakni se ventila in mu spremeni obliko. Strojčki se ob prehodu skozenj preobrazijo.">Tap a valve to change its shape. Players transform as they pass through.</p>
       <p data-sl="Povleci za zasuk. Za premik kadra med vlečenjem drži Shift.">Drag to rotate. Hold Shift while dragging to pan.</p>
       <p data-sl="Za povečavo uporabi kolesce ali dva prsta.">Scroll or pinch to zoom.</p>
