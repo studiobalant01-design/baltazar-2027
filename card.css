@@ -245,3 +245,15 @@ p{margin-top:16px}
  .touring #chart{bottom:calc(var(--notes) + var(--dock));padding:88px 0 8px}
  .touring #chart .paper{width:min(95%,calc((100dvh - var(--notes) - var(--dock) - 96px)*981/598))}
 }
+
+/* Keep the diagram, labels and hit areas in a single coordinate system. */
+#chart.compact svg{font-size:21px}
+#chart.compact .action{font-size:20px}
+#chart.compact .dest{touch-action:manipulation}
+#card:not(.touring) #chart.compact{padding:8px 0 58px}
+#card:not(.touring) #chart.compact .paper{width:min(100vw - 150px,(100dvh - 66px)*940/534);max-height:none;overflow:visible}
+@media (orientation:portrait){
+ #card:not(.touring) #chart.compact{--head:80px;--foot:calc(52px + max(var(--edge),3.2vh));padding:var(--head) 0 var(--foot)}
+ #card:not(.touring) #chart.compact .paper{width:min(100vw - 12px,(100dvh - var(--head) - var(--foot))*534/940);aspect-ratio:534/940}
+ #card:not(.touring) #chart.compact .scheme{position:absolute;left:50%;top:50%;width:calc(100% * 940/534);transform:translate(-50%,-50%) rotate(-90deg)}
+}
