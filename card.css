@@ -57,7 +57,7 @@ p{margin-top:16px}
 /* Opening controls and the optional live walkthrough */
 #work{position:absolute;z-index:5;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));width:clamp(62px,7vw,88px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:3px;color:white;background:black;font-size:clamp(14px,1.44vw,19px)}
 #work:hover,#work:focus-visible{color:var(--signal)}
-#work span{font-family:Arial,sans-serif}
+#work svg{display:block;flex:none;font:inherit;width:.83em;height:.83em;fill:none}
 #year{width:min(97vw,183vh);top:47%}
 #startTour{position:absolute;left:50%;top:min(calc(47% + min(15.8vw,29.8vh) + 2.5vh),calc(100% - var(--edge) - 128px));transform:translateX(-50%);background:black;color:white;font-size:clamp(29px,4.2vw,6.2vh);line-height:1;letter-spacing:-.025em;padding:.1em .45em .2em;animation:invite 2.4s ease-in-out 3}
 @keyframes invite{50%{color:var(--signal)}}
@@ -202,7 +202,7 @@ p{margin-top:16px}
 
 /* View opens a diagram on larger screens, or the compact list on phones. */
 #chart{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:12px 0 calc(64px + 3.2vh);background:rgb(24 29 28/.16);pointer-events:auto}
-#chart .paper{background:#fffefa;color:#111;position:relative;width:min(max(57vw,730px),103vh,970px,94vw);box-shadow:0 12px 50px #20242c20;animation:open .24s var(--ease)}
+#chart .paper{background:#fffefa;color:#111;position:relative;width:min(max(61vw,785px),109vh,1040px,94vw);box-shadow:0 12px 50px #20242c20;animation:open .24s var(--ease)}
 #chart svg{width:100%;font:400 19px Safiro,Arial,sans-serif;letter-spacing:-.4px}
 #chart .dest{cursor:pointer;outline:none}
 #chart .dest:hover text,#chart .dest:focus-visible text,#chart .dest[aria-current=true] text{fill:#df3210}
@@ -241,5 +241,5 @@ p{margin-top:16px}
 }
 @media(max-width:850px) and (orientation:portrait){
  .touring #chart{bottom:calc(var(--notes) + var(--dock));padding:88px 0 8px}
- .touring #chart .paper{width:min(95%,calc((100dvh - var(--notes) - var(--dock) - 96px)*900/548))}
+ .touring #chart .paper{width:min(95%,calc((100dvh - var(--notes) - var(--dock) - 96px)*981/598))}
 }

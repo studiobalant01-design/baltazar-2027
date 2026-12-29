@@ -10,8 +10,8 @@
 <meta property="og:description" content="Play five pieces and explore Astral, an interactive musical sculpture.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ed411d'/%3E%3C/svg%3E">
 <link rel="preload" href="./safiro.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./card.css?v=5d3700c1ac5a">
-<script type="module" src="./card.js?v=604419c2bb0a"></script>
+<link rel="stylesheet" href="./card.css?v=506e254875d8">
+<script type="module" src="./card.js?v=bf61a9765671"></script>
 </head>
 <body>
 <main id="card">
@@ -23,7 +23,7 @@
       <g id="roll"><text x="1810" y="730">6</text><text x="1810" y="1490">7</text></g>
     </svg>
   </h1>
-  <a id="work" target="_top" href="https://www.balant.eu/work" aria-label="Studio Balant · Work">Work <span aria-hidden="true">↗</span></a>
+  <a id="work" target="_top" href="https://www.balant.eu/work" aria-label="Studio Balant · Work">Work <svg aria-hidden="true" focusable="false" width=".83em" height=".83em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a>
   <button id="startTour" hidden data-sl="Kratek ogled">Quick tour</button>
   <aside id="intro" hidden aria-labelledby="tourTitle">
     <div id="spot" hidden aria-hidden="true">
@@ -52,10 +52,10 @@
     </div>
   </section>
   <nav id="bar" aria-label="Astral">
-    <button id="view" aria-controls="views" aria-expanded="false" data-sl="Pogled" disabled>View</button>
+    <button id="view" aria-controls="views" aria-expanded="false" data-sl="Zemljevid" disabled>Map</button>
     <button id="track" aria-controls="songs" aria-expanded="false" data-sl="Glasba">Music</button>
     <button id="play" aria-label="Play Concrete Logic Board"></button>
-    <button id="look" aria-controls="looks" aria-expanded="false" disabled>Full Color</button>
+    <button id="look" aria-controls="looks" aria-expanded="false" data-sl="Izberi barvo" disabled>Choose color</button>
     <button id="help" aria-controls="guide" aria-expanded="false" data-sl="Pomoč">Help</button>
     <div class="panel" id="songs" hidden>
       <button data-song="concrete">Concrete Logic Board</button>
@@ -73,6 +73,7 @@
         <button data-view="core" data-sl="Jedro">Core</button>
         <button data-view="crown" data-sl="Vrh">Crown</button>
         <button data-view="disp" data-sl="Dispečer">Dispatcher</button>
+        <button data-view="lift" data-sl="Dvigalo">Lift</button>
         <button data-view="warehouse" data-sl="Razstavljalnica">Warehouse</button>
         <button data-view="factory" data-sl="Tovarna">Factory</button>
         <button data-view="remiza" data-sl="Remiza">Roundhouse</button>
@@ -99,7 +100,7 @@
       <p data-sl="Dotakni se ventila in mu spremeni obliko. Strojčki se ob prehodu skozenj preobrazijo.">Tap a valve to change its shape. Players transform as they pass through.</p>
       <p data-sl="Povleci za zasuk. Za premik kadra med vlečenjem drži Shift.">Drag to rotate. Hold Shift while dragging to pan.</p>
       <p data-sl="Za povečavo uporabi kolesce ali dva prsta.">Scroll or pinch to zoom.</p>
-      <p data-sl="Za vrnitev na smreko dvakrat klikni ali tapni v prazno, pritisni Esc ali izberi Pogled → Smreka.">Double-click or double-tap empty space to return to the tree. You can also press Esc or choose View → Tree.</p>
+      <p data-sl="Za vrnitev na smreko dvakrat klikni ali tapni v prazno, pritisni Esc ali izberi Zemljevid → Smreka.">Double-click or double-tap empty space to return to the tree. You can also press Esc or choose Map → Tree.</p>
       <div id="actions"><button id="motion" disabled>Pause animation</button><button id="lang">SL</button></div>
     </section>
   </nav>
