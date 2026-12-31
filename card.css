@@ -1,12 +1,12 @@
 @font-face{font-family:Safiro;src:url(./safiro.woff2) format('woff2');font-style:normal;font-weight:400;font-display:swap}
-:root{--signal:#ef4d06;--red:#f3150b;--mint:#e4ede9;--ease:cubic-bezier(.4,0,.2,1);--edge:max(16px,env(safe-area-inset-bottom));background:#e4e5e3;font:400 16px/1.25 Safiro,Arial,sans-serif;font-synthesis:none}
+:root{--signal:#ef4d06;--red:#f3150b;--mint:#e4ede9;--ease:cubic-bezier(.4,0,.2,1);--edge:max(16px,env(safe-area-inset-bottom));--paper:#f8f8f7;background:var(--paper);font:400 16px/1.25 Safiro,Arial,sans-serif;font-synthesis:none}
 *{box-sizing:border-box}
 body,h1,h2,p{margin:0}
 [hidden]{display:none!important}
 #card,canvas,#poster{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 #card{isolation:isolate}
 canvas{touch-action:none;cursor:grab;outline-offset:-3px}
-#poster{pointer-events:none;background:#e4e5e3}
+#poster{pointer-events:none;background:var(--paper)}
 #year{position:absolute;top:50%;left:50%;width:min(97vw,224vh);transform:translate(-50%,-50%);pointer-events:none;user-select:none;mix-blend-mode:multiply;color:var(--red);font-weight:400}
 svg{display:block;width:100%;overflow:hidden;fill:currentColor;font:400 1000px Safiro,Arial,sans-serif;font-kerning:none}
 #roll{animation:roll 600ms var(--ease) 1.65s both}
