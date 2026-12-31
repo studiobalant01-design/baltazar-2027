@@ -10,21 +10,29 @@
 <meta property="og:description" content="Play six pieces and explore Astral, an interactive musical sculpture.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ed411d'/%3E%3C/svg%3E">
 <link rel="preload" href="./safiro.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./card.css?v=dd2667ce5a6c">
-<script type="module" src="./card.js?v=37eafe8c21cb"></script>
+<link rel="stylesheet" href="./card.css?v=2638c03c6cff">
+<script type="module" src="./card.js?v=93ed569d326a"></script>
 </head>
 <body>
 <main id="card">
   <canvas aria-label="Astral" tabindex="0"></canvas>
-  <img id="poster" src="./tree.webp" alt="Astral’s green mechanical spruce with a red star" width="1450" height="1450" fetchpriority="high">
-  <h1 id="year" aria-label="2026 → 2027">
+  <div id="poster" aria-hidden="true"></div>
+  <h1 id="year" hidden aria-label="2026 → 2027">
     <svg viewBox="40 0 2333 760" aria-hidden="true">
       <text x="0 599 1211" y="730">202</text>
       <g id="roll"><text x="1810" y="730">6</text><text x="1810" y="1490">7</text></g>
     </svg>
   </h1>
   <a id="work" target="_top" href="https://www.balant.eu/work" aria-label="Studio Balant · Work">Work <svg aria-hidden="true" focusable="false" width=".83em" height=".83em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a>
-  <button id="startTour" hidden data-sl="Kratek ogled">Quick tour</button>
+  <svg id="astral-mark" role="img" aria-label="Astral" viewBox="-193.955 2.359 349.435 93.303">
+    <path style="fill-rule:evenodd;clip-rule:evenodd;fill:#CE000B;" d="M-193.955,95.662l33.034-86.005 c2.252-5.863,8.83-8.79,14.693-6.538c3.007,1.155,5.383,3.531,6.538,6.538l33.034,86.005h-14.854l-10.217-26.599h-37.158 L-179.1,95.662H-193.955z M-150.305,20.693l-13.682,35.62h27.363L-150.305,20.693z"/>
+    <path style="fill-rule:evenodd;clip-rule:evenodd;fill:#7B10C1;" d="M-54.475,35.162v12.4H-82.03 c-3.217,0.002-5.824,2.611-5.822,5.828c0.002,3.215,2.607,5.82,5.822,5.822h27.555v36.45h-45.78v-12.4h27.305 c3.217,0,5.825-2.608,5.825-5.825c0-3.217-2.608-5.825-5.825-5.825h-9.08c-10.065,0-18.225-8.16-18.225-18.225 s8.16-18.225,18.225-18.225H-54.475z"/>
+    <path style="fill-rule:evenodd;clip-rule:evenodd;fill:#FBB03B;" d="M8.885,35.162h-9.15c-6.406,0-11.6-5.193-11.6-11.6V12.763 h-13.2v22.399h-20.75v12.4h9.15c6.406,0,11.6,5.193,11.6,11.6v36.5h13.2v-36.5v-11.6h20.75V35.162z"/>
+    <path style="fill-rule:evenodd;clip-rule:evenodd;fill:#217506;" d="M19.255,35.162h32.46c3.424,0,6.2,2.776,6.2,6.2 s-2.776,6.2-6.2,6.2l0,0h-7.66c-6.406,0-11.6,5.194-11.6,11.6v36.5h-13.2V35.162z"/>
+    <path style="fill-rule:evenodd;clip-rule:evenodd;fill:#039BEF;" d="M92.705,35.162h30.25v60.5h-30.25 c-16.707,0-30.25-13.543-30.25-30.25S75.999,35.162,92.705,35.162z M92.705,48.362c-9.416,0.002-17.049,7.637-17.047,17.053 c0.002,9.414,7.633,17.045,17.047,17.047c9.416-0.002,17.049-7.637,17.047-17.053C109.75,55.995,102.119,48.364,92.705,48.362z"/>
+    <path style="fill-rule:evenodd;clip-rule:evenodd;fill:#95C121;" d="M141.53,2.363h13.95v93.299h-13.95V2.363z"/>
+  </svg>
+  <button id="startTour" hidden><span data-sl="Kratek ogled">Quick tour</span></button>
   <aside id="intro" hidden aria-labelledby="tourTitle">
     <div id="spot" hidden aria-hidden="true">
       <svg viewBox="0 0 32 40"><path d="M3 3L28 23H16L22 35L16 38L10 25L3 32Z"/></svg>
@@ -75,6 +83,7 @@
         <button data-view="crown" data-sl="Vrh">Crown</button>
         <button data-view="disp" data-sl="Dispečer">Dispatcher</button>
         <button data-view="lift" data-sl="Dvigalo">Lift</button>
+        <button data-view="vlak" data-sl="Vlakec">Coaster</button>
         <button data-view="warehouse" data-sl="Razstavljalnica">Warehouse</button>
         <button data-view="factory" data-sl="Tovarna">Factory</button>
         <button data-view="remiza" data-sl="Remiza">Roundhouse</button>

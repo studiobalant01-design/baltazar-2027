@@ -6,7 +6,7 @@ body,h1,h2,p{margin:0}
 #card,canvas,#poster{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 #card{isolation:isolate}
 canvas{touch-action:none;cursor:grab;outline-offset:-3px}
-#poster{object-fit:contain;pointer-events:none;background:#e4e5e3}
+#poster{pointer-events:none;background:#e4e5e3}
 #year{position:absolute;top:50%;left:50%;width:min(97vw,224vh);transform:translate(-50%,-50%);pointer-events:none;user-select:none;mix-blend-mode:multiply;color:var(--red);font-weight:400}
 svg{display:block;width:100%;overflow:hidden;fill:currentColor;font:400 1000px Safiro,Arial,sans-serif;font-kerning:none}
 #roll{animation:roll 600ms var(--ease) 1.65s both}
@@ -65,12 +65,12 @@ p{margin-top:16px}
 @keyframes invite{50%{color:var(--signal)}}
 #startTour:hover,#startTour:focus-visible{background:var(--signal);color:black;animation:none}
 #bar{width:min(100% - 24px,486px);grid-template-columns:1.175fr 1.175fr 38px 1.25fr 1.1fr}
-#bar>button{min-height:38px;font-size:11px;letter-spacing:.085em}
+#bar>button,#fairViews button{min-height:38px;font-size:11px;letter-spacing:.085em}
 #play:before{width:12px;height:13px}
 #play[data-state]:before{width:11px;height:11px}
 @media(max-width:520px),(pointer:coarse){
  #bar{width:min(100% - 16px,486px);grid-template-columns:1.02fr 1.02fr 44px 1.16fr .88fr}
- #bar>button{min-height:44px;font-size:clamp(9px,2.65vw,11px);letter-spacing:.045em}
+ #bar>button,#fairViews button{min-height:44px;font-size:clamp(9px,2.65vw,11px);letter-spacing:.045em}
 }
 @media(max-height:560px){
  #year{width:min(96vw,150vh);top:42%}
@@ -255,5 +255,39 @@ p{margin-top:16px}
 @media (orientation:portrait){
  #card:not(.touring) #chart.compact{--head:80px;--foot:calc(52px + max(var(--edge),3.2vh));padding:var(--head) 0 var(--foot)}
  #card:not(.touring) #chart.compact .paper{width:min(100vw - 12px,(100dvh - var(--head) - var(--foot))*534/940);aspect-ratio:534/940}
- #card:not(.touring) #chart.compact .scheme{position:absolute;left:50%;top:50%;width:calc(100% * 940/534);transform:translate(-50%,-50%) rotate(-90deg)}
+ #card:not(.touring) #chart.compact svg{display:block;font-size:22px}
+ #card:not(.touring) #chart.compact :is(.animal~text,[data-stop=card] text,[data-stop=lift] text){font-size:20px}
+}
+
+/* Astral entry. The recording studio and archival previews keep their own framing. */
+#astral-mark{display:none}
+body:not([data-preview]) #card:not([data-embedded-tool]){
+ --corner:max(32px,env(safe-area-inset-left),env(safe-area-inset-right),env(safe-area-inset-top));
+ --work-size:clamp(74.4px,8.4vw,105.6px);
+ --work-font:clamp(16.8px,1.728vw,22.8px);
+ --mark-width:clamp(126px,12vw,216px);
+}
+@media(max-height:560px){
+ body:not([data-preview]) #card:not([data-embedded-tool]){
+  --corner:max(16px,env(safe-area-inset-left),env(safe-area-inset-right),env(safe-area-inset-top));
+  --work-size:62.4px;--work-font:14.4px;--mark-width:112px
+ }
+}
+body:not([data-preview]) #card:not([data-embedded-tool]) #year{transform:translate(-50%,-50%) scale(.8)}
+body:not([data-preview]) #work:not([hidden]){right:var(--corner);top:var(--corner);width:var(--work-size);font-size:var(--work-font);gap:3.6px}
+body:not([data-preview]) #card:not([data-embedded-tool]) #astral-mark{display:block;position:absolute;left:var(--corner);top:var(--corner);width:calc(min(var(--mark-width),100% - 2 * var(--corner) - var(--work-size) - 18px) * 2 / 3);height:auto;pointer-events:none}
+#card.touring :is(#work,#astral-mark),#card:has(#chart:not([hidden])) :is(#work,#astral-mark){visibility:hidden}
+
+/* Preserve the original centre and hit area while shrinking the two layers. */
+body:not([data-preview]) #card:not([data-embedded-tool]) #startTour{transform:translateX(-50%) scale(.8)}
+body:not([data-preview]) #card:not([data-embedded-tool]) #startTour span{display:block;transform:scale(.8);pointer-events:none}
+body:not([data-preview]) #card:not([data-embedded-tool]) #startTour::after{content:"";position:absolute;inset:50% 0 auto;height:max(100%,55px);transform:translateY(-50%)}
+/* Inherit the actual dock bounds, including safe areas and touch sizing. */
+#fairViews{position:absolute;bottom:calc(100% + 8px);left:0;width:100%;height:100%;display:grid;grid-template-columns:1.04fr 1.16fr 1fr .87fr 1.34fr .93fr;background:black;color:white}
+#fairViews button{min-width:0;text-transform:uppercase;line-height:1.15;padding:0 2px}
+#bar #fairViews button:is(:hover,[aria-current=true]){background:var(--signal);color:black}
+#card.touring #fairViews,#card:has(#chart:not([hidden])) #fairViews,#bar:has(>.panel:not([hidden])) #fairViews{display:none}
+@media(max-width:425px){
+ #fairViews{grid-template-columns:1fr .95fr 1.19fr .92fr 1.08fr 1.03fr}
+ #fairViews button{letter-spacing:0;padding:0 1px}
 }
