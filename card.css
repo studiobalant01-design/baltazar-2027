@@ -291,3 +291,17 @@ body:not([data-preview]) #card:not([data-embedded-tool]) #startTour::after{conte
  #fairViews{grid-template-columns:1fr .95fr 1.19fr .92fr 1.08fr 1.03fr}
  #fairViews button{letter-spacing:0;padding:0 1px}
 }
+/* The host's Work link sits above the iframe even while the map is open. */
+@media (orientation:portrait){
+ #card:not(.touring):has(#work[hidden]) #chart.compact{--head:calc(var(--corner) + var(--work-size) + 8px)}
+}
+@media (orientation:landscape){
+ #card:not(.touring):has(#work[hidden]) #chart.compact .paper{width:min(100vw - 2 * (var(--corner) + var(--work-size) + 8px),(100dvh - 66px)*940/534)}
+}
+@media(max-height:839px){
+ #card:not(.touring):has(#work[hidden]) #chart:not(.compact) .paper{
+  --room:calc(var(--corner) + var(--work-size) + 8px);
+  translate:clamp(calc(-.5 * var(--room)),calc(50vw - 50% - var(--room)),0px) 0;
+  max-width:calc(100vw - var(--room) - 12px)
+ }
+}
