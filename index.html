@@ -10,8 +10,8 @@
 <meta property="og:description" content="Play nine pieces and explore Astral, an interactive musical sculpture.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ed411d'/%3E%3C/svg%3E">
 <link rel="preload" href="./safiro.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./card.css?v=5e9c6d9fb7f3">
-<script type="module" src="./card.js?v=76ced393307c"></script>
+<link rel="stylesheet" href="./card.css?v=da8a094d6b8a">
+<script type="module" src="./card.js?v=819d9ce323d0"></script>
 </head>
 <body>
 <main id="card">
@@ -101,13 +101,49 @@
         <button data-look="focus" data-sl="Le dejavni">Active Only</button>
     </div>
     <section class="panel" id="guide" hidden>
-      <button id="demo" data-sl="Kratek ogled" disabled>Quick tour</button>
-      <p data-sl="Klikni na oštevilčeni strojček, da ga izbereš in mu slediš. S predvajanjem zaslišiš svojo izbiro.">Tap a numbered player to select it and follow it. Press Play to hear your selection.</p>
-      <p data-sl="Dotakni se ventila in mu spremeni obliko. Strojčki se ob prehodu skozenj preobrazijo.">Tap a valve to change its shape. Players transform as they pass through.</p>
-      <p class="mouse-help" data-sl="Povleci za zasuk. Za premik kadra med vlečenjem drži Shift. Za povečavo uporabi kolesce.">Drag to rotate. Hold Shift and drag to pan. Scroll to zoom.</p>
-      <p class="touch-help" data-sl="Z enim prstom povleci za zasuk. Z dvema povleci v isto smer za premik kadra. Za povečavo prsta razmakni, za pomanjšavo ju približaj.">Drag with one finger to rotate. Slide two fingers together in the same direction to pan. Spread to zoom in, pinch to zoom out.</p>
-      <p data-sl="Za vrnitev na smreko dvakrat klikni ali tapni v prazno, pritisni Esc ali izberi Zemljevid → Smreka.">Double-click or double-tap empty space to return to the tree. You can also press Esc or choose Map → Tree.</p>
-      <div id="actions"><button id="motion" disabled>Pause animation</button><button id="lang">SL</button></div>
+      <div id="guideHelp">
+        <button id="demo" data-sl="Kratek ogled" disabled>Quick tour</button>
+        <p data-sl="Klikni na oštevilčeni strojček, da ga izbereš in mu slediš. S predvajanjem zaslišiš svojo izbiro.">Tap a numbered player to select it and follow it. Press Play to hear your selection.</p>
+        <p data-sl="Dotakni se ventila in mu spremeni obliko. Strojčki se ob prehodu skozenj preobrazijo.">Tap a valve to change its shape. Players transform as they pass through.</p>
+        <p class="mouse-help" data-sl="Povleci za zasuk. Za premik kadra med vlečenjem drži Shift. Za povečavo uporabi kolesce.">Drag to rotate. Hold Shift and drag to pan. Scroll to zoom.</p>
+        <p class="touch-help" data-sl="Z enim prstom povleci za zasuk. Z dvema povleci v isto smer za premik kadra. Za povečavo prsta razmakni, za pomanjšavo ju približaj.">Drag with one finger to rotate. Slide two fingers together in the same direction to pan. Spread to zoom in, pinch to zoom out.</p>
+        <p data-sl="Za vrnitev na smreko dvakrat klikni ali tapni v prazno, pritisni Esc ali izberi Zemljevid → Smreka.">Double-click or double-tap empty space to return to the tree. You can also press Esc or choose Map → Tree.</p>
+        <div id="actions"><button id="motion" disabled>Pause animation</button><button id="showCredits" aria-controls="credits" data-sl="O projektu">Credits</button><button id="lang">SL</button></div>
+      </div>
+      <section id="credits" aria-labelledby="creditsTitle" hidden>
+        <header>
+          <button id="backHelp" data-sl="Pomoč">Help</button>
+          <h2 id="creditsTitle" data-sl="O projektu">Credits</h2>
+        </header>
+        <div class="creditSummary">
+          <div class="byline"><h3>Astral</h3><span>Studio Balant</span></div>
+          <div id="codeSize" data-scope="total" data-lines="30013" data-files="100">
+            <span id="lineCount"></span>
+            <span data-sl="vrstic JavaScripta">lines of JavaScript</span>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th scope="col" data-sl="Sklop">Subsystem</th><th scope="col" data-sl="Datoteke">Files</th><th scope="col" data-sl="Vrstice">Lines</th></tr></thead>
+          <tbody>
+            <tr data-scope="render" data-lines="17691" data-files="60"><th scope="row" data-sl="Izris">Rendering</th><td></td><td></td></tr>
+            <tr data-scope="sim" data-lines="9816" data-files="24"><th scope="row" data-sl="Simulacija">Simulation</th><td></td><td></td></tr>
+            <tr data-scope="audio" data-lines="1762" data-files="11"><th scope="row" data-sl="Zvok">Audio</th><td></td><td></td></tr>
+            <tr data-scope="app" data-lines="744" data-files="5"><th scope="row" data-sl="Vmesnik in zagon">UI and runtime</th><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" data-sl="Skupaj">Total</th><td></td><td></td></tr></tfoot>
+        </table>
+        <p id="codeNote" data-sl="S komentarji, brez praznih vrstic in zunanjih knjižnic.">Includes comments. Excludes blank lines and libraries.</p>
+        <dl>
+          <dt data-sl="Gradnja">Build</dt><dd>ES modules · esbuild <span id="buildVersion">0.25.12</span> → ES2020 · HTML · CSS</dd>
+          <dt data-sl="Knjižnica">Library</dt><dd>Three.js r172 · MIT</dd>
+          <dt data-sl="Dodatka">Add-ons</dt><dd><span data-sl="RoomEnvironment za osvetlitev okolja">RoomEnvironment for image-based lighting</span><br><span data-sl="RoundedBoxGeometry za zaobljene robove">RoundedBoxGeometry for bevelled edges</span></dd>
+          <dt data-sl="Izris">Graphics</dt><dd data-sl="WebGL 2 · instanciranje geometrije · tonska preslikava ACES">WebGL 2 · mesh instancing · ACES tone mapping</dd>
+          <dt data-sl="Simulacija">Simulation</dt><dd data-sl="Fiksni korak 1/120 s, interpolacija stanj pri izrisu.">Fixed timestep (120 Hz) with render interpolation.</dd>
+          <dt data-sl="Promet">Routing</dt><dd data-sl="Usmerjeni graf · 21 vozlišč · 40 povezav">Directed graph · 21 nodes · 40 edges</dd>
+          <dt data-sl="Zvok">Audio</dt><dd data-sl="Web Audio API · sinteza in zvočne zanke. Dogodki na vozliščih spreminjajo filtre posameznih glasov brez premika glasbene ure.">Web Audio API · synthesis and looped samples. Junction events update per-voice filters without shifting the audio clock.</dd>
+          <dt data-sl="Vlakec">Coaster</dt><dd data-sl="Hitrost je vnaprej izračunana iz sprememb višine težišča ter kotalnega in zračnega upora. Po sinhronizaciji na prvem sedežu vožnjo vodi ura zvočnega sistema.">Speed is precomputed from changes in centre-of-mass height, rolling resistance and drag. The audio clock drives the front-seat ride after sync.</dd>
+        </dl>
+      </section>
     </section>
   </nav>
   <noscript>Enable JavaScript for music and 3D.</noscript>
