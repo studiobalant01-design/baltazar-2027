@@ -345,3 +345,59 @@ body:not([data-preview]) #card:not([data-embedded-tool]) #startTour::after{conte
   max-width:calc(100vw - var(--room) - 12px)
  }
 }
+
+#fairViews.launcher{grid-template-columns:repeat(3,1fr)}
+#bar #fairViews [data-launch]:enabled{color:var(--signal)}
+#bar #fairViews [data-launch]:enabled:hover{color:black}
+#sceneCount,#frameCount{font-variant-numeric:tabular-nums;color:var(--signal)}
+
+/* Only the folded menu parks under Work. Expanded controls keep their original grid. */
+#card.touring #menu{display:none}
+#card:not(.touring) #bar{
+  --unfold:ease-in-out;
+  --park:calc(50vw - var(--corner,16px) - var(--work-size,76px) / 2);
+  --travel:520ms;--spread:460ms;--reveal:calc(var(--travel) + 260ms);
+  background:none;pointer-events:none;
+}
+#bar #menu{
+  position:absolute;bottom:0;left:50%;z-index:2;
+  transform-origin:50% 100%;
+  transform:translateX(calc(-50% + var(--park))) scale(var(--rest-scale,1));
+  transition:transform var(--travel) 560ms var(--unfold),opacity 165ms 350ms var(--unfold);
+  width:76px;height:76px;border-radius:50%;background:black;
+  padding:0;color:#fff;pointer-events:auto;
+  font-size:11px;line-height:14px;letter-spacing:.085em;
+}
+@media(max-width:700px),(max-height:540px){
+  #bar #menu{--rest-scale:.82;font-size:12px}
+}
+#bar.expanded #menu{
+  transform:translateX(-50%) scale(.5);opacity:0;pointer-events:none;visibility:hidden;
+  transition:transform var(--travel) var(--unfold),opacity 165ms 505ms var(--unfold),visibility 0s 670ms;
+}
+#bar #menu:after{display:none}
+#bar #menu span{transition:opacity 190ms 605ms var(--unfold)}
+#bar.expanded #menu span{opacity:0;transition-delay:160ms}
+#card:not(.touring) #fairViews{background:none;pointer-events:none}
+#card:not(.touring) #bar .panel{pointer-events:auto}
+#card:not(.touring) #bar:before,#fairViews:before{
+  content:'';position:absolute;inset:0;background:#000;pointer-events:none;
+  clip-path:inset(0 50% round 19px);transition:clip-path var(--spread) 105ms var(--unfold);
+}
+#card:not(.touring) #bar.expanded:before,#bar.expanded #fairViews:before{
+  clip-path:inset(-1px 0 round 0);transition:clip-path var(--spread) calc(var(--travel) - 25ms) var(--unfold);
+}
+#card:not(.touring) #bar>button:not(#menu),#fairViews button{
+  position:relative;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity 175ms var(--unfold),visibility 0s 175ms;
+}
+#card:not(.touring) #bar.expanded>button:not(#menu),#bar.expanded #fairViews button{
+  visibility:visible;opacity:1;pointer-events:auto;
+  transition:opacity 220ms var(--reveal) var(--unfold),visibility 0s var(--reveal),color 125ms ease;
+}
+#bar:not(.expanded) #fairViews:before{transition-delay:55ms}
+#bar.expanded #fairViews:before{transition-delay:calc(var(--travel) + 25ms)}
+#bar.expanded #fairViews button{transition-delay:calc(var(--reveal) + 40ms),calc(var(--reveal) + 40ms),0ms}
+@media(prefers-reduced-motion:reduce){
+  #card #bar *,#card #bar:before,#card #fairViews:before{transition:none!important;animation:none!important}
+}
